@@ -2,7 +2,15 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #222222;
+  --theme-color: #c32929;
+  --theme-hover: #992020;
+  --text-color: #767676;
+  --link-color: #222222;
+  --heading-color: #222222;
+  --font-main: Jost, sans-serif;
+  --font-heading: Jost, sans-serif;
+  --container: 1320px;
 }
 
 @theme inline {
@@ -12,15 +20,61 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-color);
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-color);
+  font-family: var(--font-heading);
+}
+
+a {
+  color: var(--link-color);
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--theme-color);
+}
+
+.uomo-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container);
+  padding-inline: 16px;
+}
+
+.uomo-topbar {
+  border-bottom: 1px solid #efefef;
+  background: #fff;
+  font-size: 13px;
+}
+
+.uomo-main-header {
+  border-bottom: 1px solid #efefef;
+  background: #fff;
+}
+
+.uomo-section-title {
+  margin-bottom: 24px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.uomo-grid-products {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 1024px) {
+  .uomo-grid-products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
